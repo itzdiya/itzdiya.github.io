@@ -409,6 +409,11 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline-color: #ff5
 /* Header: Diya name centered on every screen size */
 .top { justify-content: center; }
 .top .brand { margin: 0 auto; }
+/* Desktop/tablet: name centered over the left profile card; right column uses the full height */
+@media (min-width: 768px) {
+  .top { grid-column: 1; grid-row: 1; }
+  .side { grid-row: 2; padding-top: 0; }
+}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
