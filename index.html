@@ -368,6 +368,27 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline-color: #ff5
 .pf-tags { animation-delay: 0.55s; }
 .pf-ig { animation-delay: 0.75s; }
 @media (prefers-reduced-motion: reduce) { .pf-tags, .pf-ig { animation: none; } }
+/* Pills: one quiet line of labels; Instagram: a solid white button with its icon */
+.pf-tags { flex-wrap: nowrap; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+.pf-tags::-webkit-scrollbar { display: none; }
+.pf-tags li { flex: 0 0 auto; white-space: nowrap; padding: 4px 9px; background: transparent; border: 1px solid rgba(255, 255, 255, 0.22); color: var(--muted); font-size: 11.5px; font-weight: 500; }
+.pf-ig { gap: 7px; background: #fff; border: 0; color: #8a0f1f; font-weight: 700; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25); }
+.pf-ig svg { flex: 0 0 auto; }
+@media (max-width: 400px) {
+  .pf-tags { gap: 5px; }
+  .pf-tags li { padding: 4px 7px; font-size: 10.5px; }
+}
+/* Buttons: Telegram stays the main, wider button; both labels on one line */
+.pf-actions .pf-follow { flex: 1 1 0; min-width: 0; white-space: nowrap; padding-left: 10px; padding-right: 10px; }
+.pf-ig { white-space: nowrap; }
+@media (max-width: 400px) {
+  .pf-actions .pf-follow { font-size: 14px; }
+  .pf-ig { padding: 0 12px; font-size: 13px; gap: 5px; }
+  .pf-ig svg { width: 16px; height: 16px; }
+}
+/* Instagram: dark glass button with a pink icon (not white) */
+.pf-ig { background: rgba(0, 0, 0, 0.35); border: 1.5px solid rgba(255, 255, 255, 0.35); color: #fff; box-shadow: none; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.pf-ig svg { color: #ff8fab; }
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -400,9 +421,8 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline-color: #ff5
         <p class="pf-handle">@its.diyavarma</p>
         <p class="pf-cat">Fashion Model</p>
         <p class="pf-bio">Chennai based influencer sharing saree looks, soft glow portraits and bold colours.</p>
-        <ul class="pf-tags" aria-label="Highlights"><li>🥻 Saree &amp; fashion</li><li>✨ New look daily</li><li>💌 Collabs open</li></ul>
-        <div class="pf-actions"><a class="pf-follow" href="https://t.me/+WSs6dTXTPZ4zYjdl" target="_blank" rel="noopener">Follow on Telegram</a><a class="pf-ig" href="https://www.instagram.com/its.diyavarma/" target="_blank" rel="noopener">Instagram</a></div>
-        <span class="pf-grab" aria-hidden="true"></span>
+        <ul class="pf-tags" aria-label="Highlights"><li>🥻 Sarees</li><li>✨ Daily looks</li><li>💌 Collabs open</li></ul>
+        <div class="pf-actions"><a class="pf-follow" href="https://t.me/+WSs6dTXTPZ4zYjdl" target="_blank" rel="noopener">Follow on Telegram</a><a class="pf-ig" href="https://www.instagram.com/its.diyavarma/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg><span>Instagram</span></a></div>
       </div>
     </div>
   </section>
