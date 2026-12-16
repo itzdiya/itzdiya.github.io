@@ -358,6 +358,16 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline-color: #ff5
   .reel { flex: 1 1 0; min-width: 0; width: auto; height: 100%; aspect-ratio: auto; }
   #all .hero-row a { flex: 1 1 0; min-width: 0; width: auto; height: 10vh; aspect-ratio: auto; }
 }
+/* Profile: evergreen highlight tags instead of counts; Instagram button beside Telegram */
+.pf-tags { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.pf-tags li { padding: 6px 12px; border-radius: 999px; background: rgba(255, 255, 255, 0.08); border: 1px solid var(--line); font-size: 13px; font-weight: 600; color: var(--text); }
+.pf-actions { display: flex; gap: 10px; margin-top: 16px; }
+.pf-actions .pf-follow { flex: 1 1 auto; margin-top: 0; }
+.pf-ig { flex: 0 0 auto; display: flex; align-items: center; justify-content: center; height: var(--tap); padding: 0 18px; border-radius: 999px; background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.25); color: #fff; font-size: 15px; font-weight: 600; }
+.pf-tags, .pf-ig { animation: heroRise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.pf-tags { animation-delay: 0.55s; }
+.pf-ig { animation-delay: 0.75s; }
+@media (prefers-reduced-motion: reduce) { .pf-tags, .pf-ig { animation: none; } }
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -390,12 +400,8 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline-color: #ff5
         <p class="pf-handle">@its.diyavarma</p>
         <p class="pf-cat">Fashion Model</p>
         <p class="pf-bio">Chennai based influencer sharing saree looks, soft glow portraits and bold colours.</p>
-        <ul class="pf-stats" aria-label="Account stats (dummy numbers)">
-          <li><strong>9,583</strong><span>Followers</span></li>
-          <li><strong>1</strong><span>Following</span></li>
-          <li><strong>23</strong><span>Posts</span></li>
-        </ul>
-        <a class="pf-follow" href="https://t.me/+WSs6dTXTPZ4zYjdl" target="_blank" rel="noopener">Follow on Telegram</a>
+        <ul class="pf-tags" aria-label="Highlights"><li>🥻 Saree &amp; fashion</li><li>✨ New look daily</li><li>💌 Collabs open</li></ul>
+        <div class="pf-actions"><a class="pf-follow" href="https://t.me/+WSs6dTXTPZ4zYjdl" target="_blank" rel="noopener">Follow on Telegram</a><a class="pf-ig" href="https://www.instagram.com/its.diyavarma/" target="_blank" rel="noopener">Instagram</a></div>
         <span class="pf-grab" aria-hidden="true"></span>
       </div>
     </div>
