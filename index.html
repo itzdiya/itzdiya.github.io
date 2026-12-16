@@ -424,6 +424,42 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline-color: #ff5
 @media (min-width: 768px) and (max-height: 780px) {
   .reels { height: 21.5vh !important; }
 }
+/* Desktop/tablet v2: left profile sticky, right side scrolls with the page in roomy grids */
+@media (min-width: 768px) {
+  .app { height: auto !important; min-height: 100vh; align-items: start; padding-bottom: 24px !important; }
+  .top { position: sticky; top: 0; z-index: 5; height: 64px; padding: 0 !important; align-self: start; }
+  .pf { position: sticky; top: 64px; height: calc(100vh - 64px - 24px); height: calc(100dvh - 64px - 24px); }
+  .side { overflow: visible !important; height: auto; gap: 30px !important; padding: 0 0 8px !important; }
+  .side > * { width: 100%; }
+  /* Featured looks: 3 x 2 grid of portrait cards */
+  .hero-cards { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; height: auto !important; overflow: visible !important; padding: 0 !important; }
+  .hero-card { width: auto !important; height: auto !important; aspect-ratio: 3 / 4 !important; flex: none !important; margin: 0 !important; }
+  /* Reels: 4 across at 9:16 */
+  .reels { display: grid !important; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; height: auto !important; overflow: visible !important; padding: 0 !important; }
+  .reel { width: auto !important; height: auto !important; aspect-ratio: 9 / 16 !important; flex: none !important; margin: 0 !important; }
+  /* All looks: 4 portrait thumbnails */
+  #all .hero-row { display: grid !important; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; overflow: visible !important; }
+  #all .hero-row a { width: auto !important; height: auto !important; aspect-ratio: 3 / 4 !important; flex: none !important; }
+  .offer { padding: 18px 22px; }
+}
+@media (min-width: 768px) and (max-width: 1099px) {
+  .hero-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .reels { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #all .hero-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+/* First screen shows Telegram + the top of Reels, so visitors see there is more */
+@media (min-width: 768px) {
+  .hero-cards { grid-auto-rows: calc((100vh - 360px) / 2); }
+  .hero-card { aspect-ratio: auto !important; height: 100% !important; }
+  .hero-card .photo { object-position: 50% 18%; }
+}
+@media (min-width: 768px) and (max-width: 1099px) {
+  .hero-cards { grid-auto-rows: calc((100vh - 360px) / 3); }
+  /* Narrow left column: pills wrap, buttons stack */
+  .pf-tags { flex-wrap: wrap; overflow: visible; }
+  .pf-actions { flex-direction: column; gap: 8px; }
+  .pf-actions .pf-follow, .pf-ig { flex: 0 0 auto; width: 100%; }
+}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
