@@ -414,6 +414,16 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline-color: #ff5
   .top { grid-column: 1; grid-row: 1; }
   .side { grid-row: 2; padding-top: 0; }
 }
+/* Desktop: Telegram title and line side by side on one row */
+@media (min-width: 1200px) {
+  .offer > div { display: flex; align-items: baseline; gap: 16px; min-width: 0; }
+  .offer > div h2 { white-space: nowrap; }
+  .offer > div p { margin-top: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+}
+/* Short laptop screens: trim reels so the right column fits */
+@media (min-width: 768px) and (max-height: 780px) {
+  .reels { height: 21.5vh !important; }
+}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
